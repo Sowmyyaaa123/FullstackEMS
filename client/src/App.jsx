@@ -19,8 +19,8 @@ const App = () => {
 
       <Routes>
         <Route path="/login" element={<LoginLanding />} />
-         <Route path="/login/admin" element={<LoginForm role="admin" title="Admin Portal" subtitile="Sign in to manage the organization"/>} />
-          <Route path="/login/employee" element={<LoginForm role="employee" title="Employee Portal" subtitile="Sign in to access your employee dashboard"/>} />
+         <Route path="/login/admin" element={<LoginForm role="admin" title="Admin Portal" subtitle="Sign in to manage the organization"/>} />
+          <Route path="/login/employee" element={<LoginForm role="employee" title="Employee Portal" subtitle="Sign in to access your employee dashboard"/>} />
 
 
 
