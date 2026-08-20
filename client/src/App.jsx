@@ -12,22 +12,24 @@ import PrintPayslip from "./pages/PrintPayslip";
 import Settings from "./pages/Settings";
 import LoginForm from "./components/LoginForm";
 
+const ProtectedRoute = ({ children }) => {
+  const isAuthenticated = Boolean(localStorage.getItem("authToken"));
+
+  return isAuthenticated ? children : <Navigate to="/" replace />;
+};
+
 const App = () => {
   return (
     <>
       <Toaster />
 
       <Routes>
+        <Route path="/" element={<LoginLanding />} />
         <Route path="/login" element={<LoginLanding />} />
-         <Route path="/login/admin" element={<LoginForm role="admin" title="Admin Portal" subtitle="Sign in to manage the organization"/>} />
-          <Route path="/login/employee" element={<LoginForm role="employee" title="Employee Portal" subtitle="Sign in to access your employee dashboard"/>} />
+        <Route path="/login/admin" element={<LoginForm role="admin" title="Admin Portal" subtitle="Sign in to manage the organization" />} />
+        <Route path="/login/employee" element={<LoginForm role="employee" title="Employee Portal" subtitle="Sign in to access your employee dashboard" />} />
 
-
-
-
-
-
-        <Route element={<Layout />}>
+        <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/employees" element={<Employees />} />
           <Route path="/attendance" element={<Attendance />} />
@@ -38,12 +40,12 @@ const App = () => {
 
         <Route
           path="/print/payslips/:id"
-          element={<PrintPayslip />}
+          element={<ProtectedRoute><PrintPayslip /></ProtectedRoute>}
         />
 
         <Route
           path="*"
-          element={<Navigate to="/dashboard" replace />}
+          element={<Navigate to="/" replace />}
         />
       </Routes>
     </>

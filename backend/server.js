@@ -1,13 +1,17 @@
-const express = require('express');
+const dns = require('dns');
 const dotenv = require('dotenv');
+
+dotenv.config({ path: require('path').resolve(__dirname, '.env') });
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
+const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const connectDB = require('./config/db');
 const healthRoutes = require('./routes/healthRoutes');
+const authRoutes = require('./routes/authRoutes');
 const errorHandler = require('./middleware/errorHandler');
 const notFound = require('./middleware/notFound');
-
-dotenv.config();
 
 connectDB();
 
@@ -20,6 +24,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use('/api', healthRoutes);
+app.use('/api/auth', authRoutes);
 
 app.get('/', (req, res) => {
   res.send('EMS backend is running');
